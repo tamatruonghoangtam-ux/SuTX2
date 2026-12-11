@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trắc nghiệm Lịch sử – Bài 3 & Bài 4</title>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--tx:#222;--mu:#6b6b6b;--pr:#b3361b;--ok:#1e8e4e;--okb:#e3f5ea;--no:#d63b3b;--nob:#fde8e8;--bd:#e2ddd5}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--card:#222428;--tx:#eee;--mu:#9a9aa0;--pr:#ee7a5e;--ok:#4fcf84;--okb:#173a28;--no:#ff7b7b;--nob:#431f1f;--bd:#34363c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 4px}p.s{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+.lesson{cursor:pointer;transition:.15s}.lesson:hover{transform:translateY(-2px);border-color:var(--pr)}
+.lesson h2{margin:0 0 4px;font-size:1.1rem;color:var(--pr)}.lesson span{color:var(--mu);font-size:.9rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:.9rem;color:var(--mu)}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 14px}
+.o{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--pr)}.o:disabled{cursor:default}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.no{border-color:var(--no);background:var(--nob)}
+.fb{padding:10px 12px;border-radius:10px;margin:4px 0 12px;font-weight:600}.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--nob);color:var(--no)}
+.b{background:var(--pr);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.b.g{background:transparent;color:var(--pr);border:2px solid var(--pr)}
+.big{font-size:2.6rem;font-weight:700;color:var(--pr);margin:6px 0}
+.hide{display:none}
+</style></head><body><div class="w" id="app"></div>
+<script>
+// [câu hỏi, đáp án đúng, sai1, sai2, sai3]
+const D={
+b3:{t:"Bài 3. Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết",q:[
+["Đại hội Xô viết toàn Nga lần thứ hai khai mạc vào đêm nào?","25 – 10 – 1917 (7 – 11 – 1917 theo lịch mới)","7 – 11 – 1917 (25 – 10 – 1917 theo lịch mới)","30 – 12 – 1922","21 – 1 – 1924"],
+["Đại hội Xô viết toàn Nga lần thứ hai khai mạc tại đâu?","Điện Xmô-nưi","Mát-xcơ-va","Cung điện Mùa Đông","Điện Cẩm Linh"],
+["Đại hội Xô viết toàn Nga lần thứ hai đã tuyên bố điều gì?","Thành lập Chính quyền Xô viết do Lê-nin đứng đầu","Thành lập Liên bang Xô viết","Thông qua Hiến pháp đầu tiên của Liên Xô","Kết thúc cuộc chiến chống thù trong giặc ngoài"],
+["Nhiệm vụ hàng đầu của Chính quyền Xô viết sau Cách mạng tháng Mười Nga là gì?","Đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động","Khôi phục kinh tế","Thành lập Liên bang Xô viết","Thông qua bản Hiệp ước Liên bang"],
+["Cuộc chiến đấu chống thù trong, giặc ngoài của nước Xô viết diễn ra trong thời gian nào?","1918 – 1921","1917 – 1918","1922 – 1924","1923 – 1940"],
+["Tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết là gì?","Bình đẳng về mọi mặt, quyền dân tộc tự quyết và xây dựng cộng đồng anh em giữa các dân tộc","Tập trung quyền lực vào nước Nga","Các nước cộng hoà hoạt động hoàn toàn độc lập","Ưu tiên phát triển công nghiệp nặng"],
+["Liên bang Cộng hoà xã hội chủ nghĩa Xô viết (Liên Xô) được thành lập chính thức vào ngày nào?","30 – 12 – 1922","25 – 10 – 1917","21 – 1 – 1924","Tháng 1 – 1924"],
+["Đại hội lần thứ nhất các Xô viết toàn Liên bang thông qua những văn kiện nào?","Bản Tuyên ngôn thành lập Liên bang và bản Hiệp ước Liên bang","Bản Hiến pháp đầu tiên của Liên Xô","Bản Tuyên ngôn độc lập","Bản Hiệp ước Liên bang và Quốc huy Liên Xô"],
+["Khi mới thành lập, Liên Xô gồm mấy nước Cộng hoà Xô viết?","4 nước: Nga, U-crai-na, Bê-lô-rút-xi-a, Ngoại Cáp-ca-dơ","3 nước","10 nước","15 nước"],
+["Đến năm 1940, Liên Xô gồm bao nhiêu nước cộng hoà?","15 nước","4 nước","12 nước","20 nước"],
+["Bản Hiến pháp đầu tiên của Liên Xô được thông qua vào thời gian nào?","Tháng 1 – 1924","Tháng 12 – 1922","Tháng 10 – 1917","Tháng 12 – 1991"],
+["Hiến pháp Liên Xô năm 1924 ghi nhận điều gì?","Việc hợp tác tự nguyện của các nước Cộng hoà Xô viết thành một nhà nước Liên bang","Việc sáp nhập bắt buộc các nước cộng hoà vào nước Nga","Việc xoá bỏ quyền của các nước cộng hoà","Việc chấm dứt chế độ xã hội chủ nghĩa"],
+["V. I. Lê-nin qua đời vào ngày nào?","21 – 1 – 1924","30 – 12 – 1922","25 – 10 – 1917","Tháng 1 – 1923"],
+["Sau khi Lê-nin qua đời, ai tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô?","Xta-lin","Giôn Rít","Mao Trạch Đông","Goóc-ba-chốp"],
+["Quốc huy đầu tiên của Liên Xô (1923) gồm hình ảnh nào?","Búa liềm trên quả địa cầu, tia nắng mặt trời, bông lúa mì và dòng chữ “Giai cấp vô sản thế giới đoàn kết lại”","Hình ngôi sao vàng trên nền cờ đỏ","Hình đại bàng hai đầu","Hình tượng Công – Nông ngoài ô Mát-xcơ-va"],
+["Ý nghĩa trong nước của việc thành lập Liên Xô là gì?","Phù hợp với lợi ích chung của các dân tộc; tạo điều kiện phát triển nhanh về kinh tế, xã hội của các nước cộng hoà, tăng cường vị thế của Liên Xô","Chấm dứt hoàn toàn mọi khó khăn kinh tế","Giúp Liên Xô trở thành nước duy nhất có chế độ xã hội chủ nghĩa","Giải quyết vấn đề dân tộc bằng sức mạnh quân sự"],
+["Ý nghĩa quốc tế của việc thành lập Liên Xô là gì?","Trở thành biểu tượng và chỗ dựa tinh thần, vật chất to lớn cho phong trào cách mạng thế giới","Chấm dứt phong trào giải phóng dân tộc","Chỉ có ý nghĩa với các nước châu Âu","Làm suy yếu phong trào cách mạng thế giới"],
+["Thành tựu của Liên Xô đã tác động thế nào đến phong trào giải phóng dân tộc?","Cổ vũ, lôi cuốn mạnh mẽ phong trào ở các nước thuộc địa ở châu Á, châu Phi và khu vực Mỹ La-tinh","Làm phong trào giải phóng dân tộc suy giảm","Chỉ tác động đến châu Âu","Không có tác động đáng kể"],
+["Tượng Liên minh công nông là biểu tượng của điều gì và đặt ở đâu?","Biểu tượng của Nhà nước Xô viết, ở ngoại ô Mát-xcơ-va (Nga)","Biểu tượng của Cách mạng tháng Mười, ở Điện Xmô-nưi","Biểu tượng của Liên bang Đức, ở Béc-lin","Biểu tượng của Cu-ba, ở La Ha-ba-na"],
+["Theo khảo sát năm 2021 của Trung tâm Nghiên cứu dư luận xã hội toàn Nga, khoảng bao nhiêu % người được hỏi mong muốn khôi phục Liên Xô?","Khoảng 67%","Khoảng 17%","Khoảng 35%","Khoảng 9,5%"],
+["Nhà báo nào (Mỹ) là tác giả của tác phẩm “Mười ngày rung chuyển thế giới”?","Giôn Rít","Lê-nin","Xta-lin","Mao Trạch Đông"]
+]},
+b4:{t:"Bài 4. Sự phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay",q:[
+["Nhân tố nào tạo điều kiện thuận lợi cho nhân dân Đông Âu giành chính quyền sau Chiến tranh thế giới thứ hai?","Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu","Sự giúp đỡ của các nước phương Tây","Thắng lợi của cách mạng Cu-ba","Sự sụp đổ của Bức tường Béc-lin"],
+["Nhà nước dân chủ nhân dân nào ở Đông Âu được thành lập vào năm 1944?","Cộng hoà Nhân dân Ba Lan và Cộng hoà Nhân dân Ru-ma-ni","Cộng hoà Nhân dân Bun-ga-ri","Cộng hoà Dân chủ Đức","Cộng hoà Tiệp Khắc"],
+["Cộng hoà Dân chủ Đức được thành lập vào năm nào?","1949","1944","1946","1990"],
+["Cộng hoà Nhân dân Bun-ga-ri được thành lập vào năm nào?","1946","1944","1945","1949"],
+["Giai đoạn 1945 – 1949, các nước Đông Âu hoàn thành nhiệm vụ nào?","Nhiệm vụ của cách mạng dân chủ nhân dân: cải cách ruộng đất, quốc hữu hoá nhà máy, xí nghiệp của tư bản, thực hiện các quyền tự do dân chủ","Công nghiệp hoá, điện khí hoá toàn quốc","Thống nhất đất nước","Cải cách, đổi mới theo định hướng thị trường"],
+["Từ năm 1949 đến giữa những năm 70, các nước Đông Âu thực hiện nhiệm vụ gì?","Xây dựng chủ nghĩa xã hội: công nghiệp hoá, điện khí hoá toàn quốc, phát triển nông nghiệp","Hoàn thành cách mạng dân chủ nhân dân","Cải cách, mở cửa","Khủng hoảng và suy thoái kinh tế"],
+["Từ những nước nghèo, các nước xã hội chủ nghĩa Đông Âu trở thành những quốc gia như thế nào?","Có nền công nghiệp, nông nghiệp phát triển","Chủ yếu dựa vào nông nghiệp lạc hậu","Có nền kinh tế thị trường tự do","Phụ thuộc hoàn toàn vào phương Tây"],
+["Nước Cộng hoà Nhân dân Trung Hoa được thành lập vào năm nào?","1949","1945","1954","1959"],
+["Ai tuyên bố thành lập nước Cộng hoà Nhân dân Trung Hoa (1949)?","Mao Trạch Đông","Lê-nin","Phi-đen Cát-xtơ-rô","Đặng Tiểu Bình"],
+["Miền Bắc Việt Nam được giải phóng và tiến hành xây dựng chủ nghĩa xã hội sau sự kiện nào?","Cuộc kháng chiến chống thực dân Pháp thắng lợi năm 1954","Cách mạng tháng Tám 1945","Giải phóng hoàn toàn miền Nam 1975","Công cuộc Đổi mới 1986"],
+["Việt Nam hoàn thành thống nhất đất nước về mặt Nhà nước vào năm nào?","1976","1954","1975","1986"],
+["Nước Cộng hoà Dân chủ Nhân dân Lào chính thức thành lập vào thời gian nào?","Tháng 12 – 1975","Tháng 4 – 1975","Tháng 12 – 1978","Năm 1986"],
+["Nước Cộng hoà Cu-ba được thành lập sau sự kiện nào?","Thắng lợi của cách mạng Cu-ba năm 1959","Thắng lợi của cách mạng năm 1949","Sự sụp đổ của Liên Xô","Thắng lợi của kháng chiến chống Pháp"],
+["Từ năm nào Cu-ba bước vào thời kì xây dựng chủ nghĩa xã hội?","Từ năm 1961","Từ năm 1959","Từ năm 1975","Từ năm 1991"],
+["Khó khăn đặc biệt mà Cu-ba phải đối mặt khi xây dựng chủ nghĩa xã hội là gì?","Chính sách cấm vận của Mỹ","Chiến tranh với Trung Quốc","Sự sụp đổ của Bức tường Béc-lin","Thiếu nhân lực lao động"],
+["Từ nền nông nghiệp độc canh và công nghiệp đơn nhất, Cu-ba đã xây dựng được điều gì?","Nền nông nghiệp phát triển đa dạng, nền công nghiệp có cơ cấu các ngành hợp lí","Nền công nghiệp nặng duy nhất","Nền kinh tế hoàn toàn thị trường tự do","Nền kinh tế chỉ dựa vào khai thác mỏ"],
+["Theo mục “Em có biết?”, sau Chiến tranh thế giới thứ hai, hệ thống xã hội chủ nghĩa chiếm khoảng bao nhiêu diện tích thế giới?","Khoảng 1/4 diện tích","Khoảng 17% diện tích","Khoảng 9% diện tích","Khoảng 35% diện tích"],
+["Theo mục “Em có biết?”, trước Chiến tranh thế giới thứ hai, Liên Xô chiếm khoảng bao nhiêu % diện tích thế giới?","Khoảng 17%","Khoảng 25%","Khoảng 30%","Khoảng 35%"],
+["Từ khi nào tốc độ tăng trưởng kinh tế của các nước xã hội chủ nghĩa Đông Âu bắt đầu suy giảm?","Từ nửa sau những năm 70","Từ những năm 50","Từ đầu những năm 90","Từ năm 1945"],
+["Cuối những năm 80, điều gì xảy ra ở các nước Đông Âu?","Chế độ xã hội chủ nghĩa tan rã","Cải cách thành công, kinh tế phát triển mạnh","Xây dựng thành công chủ nghĩa xã hội","Thành lập các nhà nước dân chủ nhân dân"],
+["Bức tường Béc-lin sụp đổ vào năm nào và nước Đức thống nhất vào năm nào?","Sụp đổ năm 1989; thống nhất năm 1990","Sụp đổ năm 1990; thống nhất năm 1991","Sụp đổ năm 1991; thống nhất năm 1992","Sụp đổ năm 1985; thống nhất năm 1989"],
+["Nhà nước Liên bang Xô viết tan rã vào thời gian nào?","Tháng 12 – 1991","Tháng 11 – 1989","Tháng 12 – 1989","Tháng 12 – 1978"],
+["Chế độ xã hội chủ nghĩa ở Liên Xô tồn tại được bao lâu?","Hơn 70 năm","Hơn 50 năm","Hơn 40 năm","Hơn 100 năm"],
+["Nguyên nhân thứ nhất dẫn đến sự khủng hoảng, sụp đổ của chủ nghĩa xã hội ở Đông Âu và Liên Xô là gì?","Đường lối lãnh đạo của Đảng Cộng sản mang tính chủ quan, duy ý chí; áp dụng mô hình kinh tế tập trung, quan liêu, bao cấp; chậm đổi mới","Không áp dụng thành tựu khoa học – công nghệ vào quân sự","Thiếu sự giúp đỡ của các nước Đông Âu","Cải cách kinh tế quá nhanh"],
+["Việc không áp dụng kịp thời thành tựu của cách mạng khoa học – công nghệ vào sản xuất dẫn đến hậu quả gì?","Năng suất lao động xã hội suy giảm, kinh tế trì trệ kéo dài, khủng hoảng lòng tin trong xã hội","Kinh tế phát triển nhanh chóng","Nhân dân tin tưởng hơn vào chế độ","Đời sống nhân dân được cải thiện"],
+["Sai lầm nghiêm trọng trong quá trình cải cách, cải tổ ở Đông Âu và Liên Xô là gì?","Sai lầm về đường lối, cách thức tiến hành; xoá bỏ vai trò lãnh đạo của Đảng Cộng sản","Giữ nguyên vai trò lãnh đạo của Đảng Cộng sản","Cải cách quá chậm","Không có cải cách nào được tiến hành"],
+["Nguyên nhân thứ tư góp phần làm gia tăng bất ổn và rối loạn ở Đông Âu và Liên Xô là gì?","Hoạt động chống phá của các lực lượng thù địch ở trong nước và các thế lực bên ngoài","Thiên tai kéo dài","Sự giúp đỡ của Trung Quốc","Sự thành công của công cuộc cải tổ"],
+["Từ năm 1991 đến nay, những nước nào ở châu Á kiên định con đường xã hội chủ nghĩa và tiến hành cải cách, mở cửa, đổi mới?","Trung Quốc, Việt Nam, Lào","Ba Lan, Hung-ga-ri, Tiệp Khắc","Nga, U-crai-na, Bê-lô-rút-xi-a","Cu-ba, Nam Tư, An-ba-ni"],
+["Công cuộc Đổi mới ở Việt Nam bắt đầu từ năm nào?","1986","1978","1991","1975"],
+["Từ năm 1986, Lào thực hiện đường lối nào?","Đường lối đổi mới toàn diện theo định hướng xã hội chủ nghĩa","Đường lối cấm vận kinh tế","Đường lối tập trung bao cấp","Từ bỏ chủ nghĩa xã hội"],
+["Hai nhiệm vụ chiến lược mà Lào thực hiện thành công sau hơn 35 năm đổi mới là gì?","Xây dựng, bảo vệ đất nước và hội nhập quốc tế","Cách mạng khoa học và thống nhất đất nước","Khôi phục kinh tế và thành lập Nhà nước","Giải phóng dân tộc và cải cách ruộng đất"],
+["Hệ thống nào luôn là ưu tiên hàng đầu của Chính phủ Cu-ba, thể hiện tính ưu việt của chủ nghĩa xã hội?","Hệ thống giáo dục, y tế miễn phí","Hệ thống ngân hàng tư nhân","Hệ thống công nghiệp quốc phòng","Hệ thống thương mại tự do"],
+["Cu-ba chủ trương xây dựng nền kinh tế như thế nào?","Cải cách từng bước, có chọn lọc; nền kinh tế đa dạng, định hướng thị trường nhưng kế thừa nguyên tắc của chủ nghĩa xã hội","Kinh tế thị trường tự do hoàn toàn","Kinh tế tập trung, bao cấp hoàn toàn","Chỉ phát triển nông nghiệp độc canh"],
+["Trung Quốc thực hiện công cuộc cải cách mở cửa từ thời gian nào?","Từ tháng 12 – 1978","Từ năm 1949","Từ năm 1991","Từ năm 1986"],
+["GDP của Trung Quốc đã tăng từ 367,9 tỉ nhân dân tệ (1978) lên mức nào vào năm 2021?","Hơn 114 nghìn tỉ nhân dân tệ","Hơn 11,4 nghìn tỉ nhân dân tệ","Hơn 1 140 tỉ nhân dân tệ","Hơn 9,5 nghìn tỉ nhân dân tệ"],
+["Bình quân tăng trưởng GDP hằng năm của Trung Quốc (1980 – 2017) là bao nhiêu, so với mức trung bình thế giới?","Khoảng 9,5% so với 2,9%","Khoảng 2,9% so với 9,5%","Khoảng 5% so với 2,9%","Khoảng 9,5% so với 7%"],
+["Quy mô GDP của Trung Quốc vươn lên vị trí thứ hai thế giới từ năm nào?","Từ năm 2010","Từ năm 1980","Từ năm 1978","Từ năm 2021"],
+["Thâm Quyến (Quảng Đông, Trung Quốc) đứng thứ mấy trong danh sách các thành phố đứng đầu châu Á?","Thứ năm","Thứ nhất","Thứ hai","Thứ mười"],
+["Thành tựu khoa học – công nghệ nổi bật của Trung Quốc là gì?","Phóng tàu Thần Châu vào không gian, xây dựng hệ thống định vị Bắc Đẩu, đường sắt cao tốc","Chế tạo tàu ngầm hạt nhân đầu tiên trên thế giới","Phát minh ra máy tính điện tử","Phóng vệ tinh nhân tạo đầu tiên của loài người"],
+["Về văn hoá – giáo dục, Trung Quốc thực hiện kế hoạch nào (2010 – 2020)?","Kế hoạch quốc gia trung hạn và dài hạn về cải cách giáo dục và phát triển","Kế hoạch năm năm lần thứ nhất","Kế hoạch tập trung bao cấp","Kế hoạch khôi phục kinh tế sau chiến tranh"],
+["Mục tiêu giáo dục của Trung Quốc (2010 – 2020) là gì?","Trở thành một trong những cường quốc đổi mới sáng tạo hàng đầu thế giới","Trở thành nước nông nghiệp lớn nhất","Chỉ phát triển giáo dục nghề","Xoá bỏ giáo dục đại học"],
+["Trung Quốc đạt được những bước tiến cơ bản trong việc giải quyết vấn đề xã hội nào?","Xoá đói giảm nghèo, thực hiện các chính sách an sinh xã hội","Xoá bỏ hoàn toàn bất bình đẳng","Hạn chế phát triển đô thị","Chấm dứt cải cách mở cửa"]
+]}};
+const $=document.getElementById("app");let S={};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const prep=r=>({q:r[0],a:r[1],o:sh(r.slice(1))});
+function home(){S={};$.innerHTML=`<h1>📚 Trắc nghiệm Lịch sử</h1><p class="s">Chọn bài để luyện tập. Mỗi bài là một bộ câu hỏi riêng.</p>`+
+Object.keys(D).map(k=>`<div class="card lesson" onclick="start('${k}')"><h2>${D[k].t}</h2><span>${D[k].q.length} câu · câu hỏi & đáp án được trộn mỗi lần làm</span></div>`).join("")}
+function start(k,list){S.k=k;S.list=sh(list||D[k].q).map(prep);S.i=0;S.ok=0;S.bad=[];S.done=false;show()}
+function show(){const q=S.list[S.i],n=S.list.length;S.done=false;
+$.innerHTML=`<div class="top"><button class="b g" onclick="home()" style="padding:6px 12px;margin:0">← Về trang chủ</button><span>Câu ${S.i+1}/${n} · Đúng: ${S.ok}</span></div>
+<div class="bar"><i style="width:${S.i/n*100}%"></i></div><div class="card"><p class="q">${esc(q.q)}</p>
+${q.o.map((t,j)=>`<button class="o" onclick="pick(${j})">${esc(t)}</button>`).join("")}
+<div id="fb"></div><button class="b hide" id="nx" onclick="next()">${S.i+1<n?"Câu tiếp theo →":"Xem kết quả"}</button></div>`}
+function pick(j){if(S.done)return;S.done=true;const q=S.list[S.i],bs=$.querySelectorAll(".o"),right=q.o[j]===q.a;
+bs.forEach((b,x)=>{b.disabled=true;if(q.o[x]===q.a)b.classList.add("ok");else if(x===j)b.classList.add("no")});
+if(right)S.ok++;else S.bad.push([q.q,q.a,...q.o.filter(t=>t!==q.a)]);
+document.getElementById("fb").innerHTML=right?`<div class="fb ok">✅ Chính xác!</div>`:`<div class="fb no">❌ Chưa đúng. Đáp án đúng: ${esc(q.a)}</div>`;
+document.getElementById("nx").classList.remove("hide")}
+function next(){S.i++;S.i<S.list.length?show():res()}
+function res(){const n=S.list.length,p=Math.round(S.ok/n*100);
+$.innerHTML=`<div class="card" style="text-align:center"><h1>Kết quả</h1><div class="big">${S.ok}/${n}</div><p class="s">${p}% — ${p>=80?"Rất tốt! 🎉":p>=50?"Khá ổn, cố thêm nhé 💪":"Cần ôn lại thêm 📖"}</p>
+${S.bad.length?`<button class="b" onclick="start(S.k,S.bad)">🔁 Làm lại ${S.bad.length} câu sai</button>`:""}
+<button class="b ${S.bad.length?"g":""}" onclick="start(S.k)">🔀 Làm lại cả bài (trộn)</button><button class="b g" onclick="home()">🏠 Trang chủ</button></div>`}
+home();
+</script></body></html>
